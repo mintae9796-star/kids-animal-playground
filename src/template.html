@@ -488,6 +488,24 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 20px 16px
 .ktile.used{opacity:.25;transform:scale(.9);pointer-events:none}
 .ktile.shake{animation:shake .4s}
 
+/* ===== v8 숨바꼭질 ===== */
+.hsc{position:relative;width:min(100%,calc((100dvh - 330px) * 1.9));aspect-ratio:1.9;margin:0 auto;border-radius:28px;overflow:hidden;
+  background:linear-gradient(#CFEFFF 0%,#E9F8FF 40%,#BFE6A4 40.5%,#9FD67E 100%);box-shadow:0 6px 0 rgba(0,0,0,.10)}
+.hsc::before{content:'';position:absolute;left:-5%;right:-5%;top:34%;height:14%;background:radial-gradient(ellipse at 20% 100%,#A9DC8C 40%,transparent 41%),radial-gradient(ellipse at 70% 100%,#B3E197 45%,transparent 46%)}
+.hprop{position:absolute;aspect-ratio:1.25;padding:0;background:none;border:0;clip-path:inset(-200% -70% 0 -70%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hpsvg{position:absolute;inset:0;z-index:1;pointer-events:none}.hpsvg svg{width:100%;height:100%;display:block;overflow:visible}
+.hwho{position:absolute;aspect-ratio:1;z-index:0;transition:top .45s cubic-bezier(.3,1.6,.5,1),left .45s cubic-bezier(.3,1.6,.5,1)}
+.hwho.out{z-index:2}
+.hprop.wig .hpsvg{animation:hwig .5s ease-in-out}
+@keyframes hwig{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.hprop.nope .hpsvg{filter:saturate(.5) brightness(.95)}
+.hcount{position:absolute;inset:0;z-index:200;background:rgba(45,48,71,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .4s}
+.hcount.gone{opacity:0;pointer-events:none}
+.hseek{width:min(26%,190px);aspect-ratio:1}
+.hnum{font-size:clamp(46px,7vw,84px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.2)}
+.hnum.pop{animation:popin .35s cubic-bezier(.3,1.6,.5,1)}
+.hsay{font-size:clamp(18px,2.2vw,24px);color:#fff;opacity:.9}
+
 /* ===== zoo ===== */
 .zooHead{max-width:1100px;margin:0 auto 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .zooHead h2{font-weight:400;font-size:30px;flex:1}
@@ -1121,7 +1139,7 @@ const GAMES = [
   {id:'gone',   t:'누가 사라졌을까?', tag:'기억력', ic:'a_owl', bg:'#5B6BD6'},
   {id:'puzzle', t:'동물 퍼즐', tag:'끌어서 맞춰', ic:'a_panda', bg:'#E0739A'},
   {id:'scratch',t:'누가 숨었을까?', tag:'문질러 봐', ic:'a_fox', bg:'#8B6CE0', cur:true, sil:true},
-  {id:'hide',   t:'숨바꼭질', tag:'어디 있니?', ic:'tree', bg:'#3FA050', cur:true},
+  {id:'hide',   t:'숨바꼭질', tag:'꼭꼭 숨어라', ic:'a_raccoondog', bg:'#3FA050', cur:true},
   {id:'soundq', t:'누구 소리일까?', tag:'잘 들어 봐', ic:'a_dog', bg:'#E8843A', cur:true},
   {id:'habitat',t:'어디 살까?', tag:'사는 곳', ic:'a_penguin', bg:'#2F9BD6', cur:true},
   {id:'feed',   t:'냠냠 밥 주기', tag:'먹이 주기', ic:'a_monkey', bg:'#F09A2E', cur:true},
@@ -1876,23 +1894,6 @@ function gScratch(){
 }
 
 /* ===== 궁금해요 2: 숨바꼭질 ===== */
-function gHide(){
-  const N=6, K=S.settings.choices<=2?2:3;
-  const who=shuffle(ANI_IDS.slice()).slice(0,K), spots=shuffle([...Array(N).keys()]).slice(0,K);
-  const map={}; spots.forEach((s,i)=>map[s]=who[i]);
-  let found=0;
-  $('#main').innerHTML=gameBar('숨바꼭질',K,0)+`<div class="hideyard" id="hy">${Array.from({length:N},(_,i)=>`<button class="spot" data-i="${i}">${map[i]?`<div class="who">${aniHtml(map[i],'rest')}</div>`:'<div class="nobody">여기는 없네!</div>'}<div class="hider">${SVG.tree}</div></button>`).join('')}</div><div id="after"></div>`;
-  bindBack();
-  setBubble('나무 뒤에 <b>누가 숨었을까?</b>'); speakSet(()=>speak(['hide_intro']));
-  $('#hy').querySelectorAll('.spot').forEach(s=>s.onclick=()=>{
-    if(s.classList.contains('open')||s.classList.contains('empty')) return;
-    const id=map[+s.dataset.i];
-    if(id){ s.classList.add('open'); found++; setProg(K,found); SFX.correct(); const a=s.querySelector('.ani'); setTimeout(()=>animalCry(id,a,true),350); S.games.hide.c++; save();
-      if(found===K){ setTimeout(()=>{ starWin('hide',$('#hy')); setBubble('<b>다 찾았다!</b>'); speak(['hide_done']); $('#after').innerHTML='<button class="bigbtn" id="again">한 번 더!</button>'; $('#again').onclick=()=>{ SFX.tap(); next(gHide); }; },2200); }
-    } else { s.classList.add('empty','shake'); SFX.wrong(); speak(['hide_none']); S.games.hide.w++; save(); setTimeout(()=>s.classList.remove('shake'),500); }
-  });
-}
-
 /* ===== 궁금해요 3: 누구 소리일까? ===== */
 function gSound(round=0){
   const rec=Object.keys(S.zoo.owned).filter(hasCry);
@@ -2180,6 +2181,62 @@ function gSpell(round=0){
       if(pos===sy.length){ winRound('spell',$('#ksl')); setProg(5,round+1); setBubble(`<b>${w.ko}</b> 완성!`); speak(['kv_w_'+w.ko,'kv_done']);
         const t=setTimeout(()=>{ if(app.game==='spell') next(()=>gSpell((round+1)%5)); },2200); setCleanup(()=>clearTimeout(t)); }
     } else { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); SFX.wrong(); miss('spell'); slots[pos].classList.add('hint'); setTimeout(()=>slots[pos]&&slots[pos].classList.remove('hint'),600); }
+  });
+}
+
+/* ===== v8: 숨바꼭질 — 술래가 세는 동안 숨고, 귀·머리만 살짝 보여요 ===== */
+// 숨을 곳 그림 (viewBox 0 0 200 160, 바닥 = 160). top: 모양 위쪽 높이(0~1), side: 옆으로 숨기 좋은지
+const HIDE_PROPS={
+  bush:{top:.30, side:false, svg:`<svg viewBox="0 0 200 160"><g stroke="${OL}" stroke-width="4" stroke-linejoin="round"><path d="M18 158c-10-24 2-50 26-54 2-30 34-48 58-34 18-22 56-14 62 14 26 2 34 34 22 52l-4 22z" fill="#5DB35A"/><path d="M60 120c10-6 22-4 28 4M120 108c10-4 20 0 24 8M44 140c8-4 16-2 20 4" fill="none" stroke="#3F8F40" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="96" r="6" fill="#FF7AA8"/><circle cx="140" cy="128" r="6" fill="#FFD84D"/></g></svg>`},
+  tree:{top:.06, side:false, svg:`<svg viewBox="0 0 200 160"><g stroke="${OL}" stroke-width="4" stroke-linejoin="round"><rect x="86" y="100" width="28" height="60" rx="6" fill="#8B5E3C"/><path d="M30 94c-12-26 8-56 36-54 6-28 46-40 66-18 30-6 52 22 42 48 16 18 4 46-20 46H50c-22 0-34-14-20-22z" fill="#4FAE52"/><circle cx="70" cy="70" r="7" fill="#E84855"/><circle cx="132" cy="58" r="7" fill="#E84855"/><circle cx="150" cy="100" r="7" fill="#E84855"/></g></svg>`},
+  rock:{top:.38, side:true, svg:`<svg viewBox="0 0 200 160"><g stroke="${OL}" stroke-width="4" stroke-linejoin="round"><path d="M14 158c-6-30 8-62 40-90 22-20 54-12 70-2 28-8 58 16 64 46 4 18 0 34-4 46z" fill="#A8B0BC"/><path d="M60 92c10 4 16 14 16 26M130 84c-6 12-4 24 4 34" fill="none" stroke="#8A93A0" stroke-width="4" stroke-linecap="round"/></g></svg>`},
+  box:{top:.36, side:true, svg:`<svg viewBox="0 0 200 160"><g stroke="${OL}" stroke-width="4" stroke-linejoin="round"><rect x="28" y="62" width="144" height="96" rx="4" fill="#D9A066"/><path d="M28 62 10 40h72l18 22M172 62l18-22h-72l-18 22" fill="#E8B57D"/><path d="M100 62v96" fill="none" stroke="#B9824B"/><rect x="74" y="96" width="52" height="14" rx="3" fill="#F4D7A8"/></g></svg>`},
+  hay:{top:.34, side:true, svg:`<svg viewBox="0 0 200 160"><g stroke="${OL}" stroke-width="4" stroke-linejoin="round"><path d="M16 158C18 98 52 56 100 56s82 42 84 102z" fill="#F2C94C"/><path d="M50 150c4-30 14-52 30-66M100 150V70M150 150c-4-30-14-52-30-66M30 120c14-10 30-14 46-12M170 120c-14-10-30-14-46-12" fill="none" stroke="#D9A932" stroke-width="4" stroke-linecap="round"/></g></svg>`},
+  house:{top:.28, side:true, svg:`<svg viewBox="0 0 200 160"><g stroke="${OL}" stroke-width="4" stroke-linejoin="round"><rect x="34" y="76" width="132" height="82" fill="#F6E2B8"/><path d="M20 82 100 30l80 52z" fill="#E84855"/><path d="M78 158v-40a22 22 0 0 1 44 0v40z" fill="#6B4423"/></g></svg>`},
+  barrel:{top:.24, side:false, svg:`<svg viewBox="0 0 200 160"><g stroke="${OL}" stroke-width="4" stroke-linejoin="round"><path d="M50 40h100c10 40 10 78 0 118H50c-10-40-10-78 0-118z" fill="#B97A4A"/><path d="M42 72h116M42 128h116" fill="none" stroke="#6B4423" stroke-width="7"/><ellipse cx="100" cy="40" rx="50" ry="10" fill="#C98E5C"/></g></svg>`},
+};
+// 장면 속 자리 (x: 가운데 %, y: 바닥 %, w: 너비 %) — 뒤쪽은 작게
+const HIDE_SLOTS=[{x:13,y:56,w:18},{x:38,y:54,w:17},{x:63,y:55,w:18},{x:87,y:56,w:17},{x:20,y:94,w:24},{x:50,y:96,w:25},{x:80,y:94,w:24}];
+function gHide(){
+  const lv=S.settings.choices, K={2:2,3:3,4:4}[lv]||3, peek={2:.42,3:.28,4:.17}[lv]||.28;
+  const kinds=shuffle(Object.keys(HIDE_PROPS)), who=shuffle(ANI_IDS.slice()).slice(0,K);
+  const hideAt=shuffle([...HIDE_SLOTS.keys()]).slice(0,K);
+  let found=0, ready=false;
+  const props=HIDE_SLOTS.map((s,i)=>{ const kind=kinds[i%kinds.length], P=HIDE_PROPS[kind], hi=hideAt.indexOf(i), id=hi>=0?who[hi]:null;
+    const mode=id&&P.side&&Math.random()<.5?(Math.random()<.5?'left':'right'):'top';
+    return {i,kind,P,id,mode,s}; });
+  const aniStyle=p=>{ // 숨은 위치 (보이는 정도 = peek)
+    // 자리 상자는 가로:세로 = 200:160 → 동물(정사각형) 높이는 너비 %의 1.25배
+    const a=p.mode==='top'?62:52, ah=a*1.25; // a: 동물 크기(자리 너비의 %)
+    if(p.mode==='top') return {a, hide:`left:${50-a/2}%;top:${p.P.top*100 - ah*peek}%;`, out:`left:${50-a/2}%;top:${p.P.top*100 - ah*.97}%;`};
+    const edge=p.mode==='right'?84:16, l=p.mode==='right'? edge-a+a*peek : edge-a*peek;
+    return {a, hide:`left:${l}%;top:${100-ah}%;`, out:`left:${p.mode==='right'?edge-4:edge-a+4}%;top:${100-ah}%;`};
+  };
+  $('#main').innerHTML=gameBar('숨바꼭질',K,0)+`<div class="hsc" id="hsc">
+    ${props.map(p=>{ const st=p.id?aniStyle(p):null;
+      return `<button class="hprop ${p.id?'has':''}" data-i="${p.i}" style="left:${p.s.x-p.s.w/2}%;bottom:${100-p.s.y}%;width:${p.s.w}%;z-index:${Math.round(p.s.y)}">
+        ${p.id?`<div class="hwho ${p.mode}" style="width:${st.a}%;${st.hide}" data-out="${st.out}">${aniHtml(p.id,'rest')}</div>`:''}
+        <div class="hpsvg">${p.P.svg}</div></button>`; }).join('')}
+    <div class="hcount" id="hcount"><div class="hseek">${aniHtml(CHAR.dino,'sleep')}</div><div class="hnum" id="hnum">하나</div><div class="hsay">눈 감고 셀게!</div></div>
+  </div><div id="after"></div>`;
+  bindBack();
+  const timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms)); setCleanup(()=>timers.forEach(clearTimeout));
+  // 술래가 세는 동안 동물들이 숨어요
+  setBubble('술래가 <b>눈 감고</b> 세는 동안 숨어요!'); speak(['hide_count']);
+  const nums=['하나','둘','셋','넷','다섯'];
+  nums.forEach((t,i)=>later(()=>{ const n=$('#hnum'); if(n){ n.textContent=t; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); SFX.tap(); } },i*620));
+  later(()=>{ const c=$('#hcount'); if(!c) return; c.classList.add('gone'); ready=true;
+    setBubble('<b>꼭꼭</b> 숨어라! 어디 있을까?'); speakSet(()=>speak(['hide_go'])); },nums.length*620+300);
+  $('#hsc').querySelectorAll('.hprop').forEach(b=>b.onclick=()=>{
+    if(!ready || b.classList.contains('done') || b.classList.contains('nope')) return;
+    const p=props[+b.dataset.i];
+    b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig');
+    if(p.id){ b.classList.add('done'); const w=b.querySelector('.hwho'); w.style.cssText+=';'+w.dataset.out; w.classList.add('out');
+      found++; setProg(K,found); SFX.correct(); S.games.hide.c++; save();
+      setBubble(`<b>${ANI[p.id].ko}</b> 찾았다!`);
+      later(()=>cryThen(p.id,w.querySelector('.ani'),['name_'+p.id,'hide_found']),250);
+      if(found===K) later(()=>{ starWin('hide',$('#hsc')); setBubble('<b>다 찾았다!</b>'); speak(['hide_done'],true); againBtn($('#after'),gHide); },1600);
+    } else { b.classList.add('nope'); SFX.wrong(); speak(['hide_none']); S.games.hide.w++; save(); setBubble('여기는 <b>없네!</b>'); }
   });
 }
 
