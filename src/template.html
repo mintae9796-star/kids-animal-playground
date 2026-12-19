@@ -506,6 +506,40 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 20px 16px
 .hnum.pop{animation:popin .35s cubic-bezier(.3,1.6,.5,1)}
 .hsay{font-size:clamp(18px,2.2vw,24px);color:#fff;opacity:.9}
 
+/* ===== v9 내 캐릭터 ===== */
+.kidbox{background:#fff;border-radius:30px;padding:22px 26px;max-width:min(920px,96vw);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.kidbox h3{font-size:26px;margin:0 0 12px;text-align:center}
+.kidcols{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.kidleft,.kidright{display:flex;flex-direction:column;align-items:center;gap:12px}
+.kidframe{position:relative;width:260px;height:260px;border-radius:24px;overflow:hidden;background:#F4EFE6;touch-action:none;cursor:grab}
+.kidframe img{position:absolute;max-width:none;user-select:none;pointer-events:none}
+.kidring{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 119px,rgba(45,48,71,.55) 120px);}
+.kidring::after{content:'';position:absolute;left:10px;top:10px;right:10px;bottom:10px;border-radius:50%;border:4px dashed #fff}
+.kidhint{position:absolute;inset:0;display:grid;place-items:center;color:#8A7A66;font-size:20px;z-index:1}
+.kidzoom{display:flex;align-items:center;gap:8px;font-size:15px;color:#7A7F99}.kidzoom input{width:170px}
+.kidnote{font-size:14px;color:#8A8FA8;max-width:280px;text-align:center;margin:0}
+.kidprev{width:200px;height:200px;background:linear-gradient(#E9F8FF,#D6F0C4);border-radius:26px}.kidprev svg{width:100%;height:100%}
+.kidname{display:flex;align-items:center;gap:8px;font-size:18px}.kidname input{font:inherit;font-size:20px;width:150px;padding:6px 12px;border-radius:12px;border:2px solid #E2D8C6}
+.kidopt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.kidopt b{font-size:16px;color:#7A7F99;margin-right:4px}
+.kidopt button{background:#F4EFE6;border-radius:999px;padding:7px 14px;font-size:16px;color:var(--ink)}
+.kidopt button.on{background:var(--accent);color:#fff}
+.kidopt button.sw{width:34px;height:34px;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #E2D8C6}
+.kidopt button.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.kidpanel{display:flex;align-items:center;gap:16px}
+.kidpanel .kpv{width:84px;height:84px;flex:none}.kidpanel .kpv svg{width:100%;height:100%}
+.ani.kid.talk .w-body{animation:kidHop .32s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+.ani.kid.talk .w-armL{animation:kidWaveL .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:80% 10%}
+.ani.kid.talk .w-armR{animation:kidWaveR .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 10%}
+@keyframes kidHop{from{transform:translateY(0)}to{transform:translateY(-6%)}}
+@keyframes kidWaveL{from{transform:rotate(0)}to{transform:rotate(40deg)}}
+@keyframes kidWaveR{from{transform:rotate(0)}to{transform:rotate(-40deg)}}
+.hatch-stage{position:relative}
+.hatch-stage > .hkid{position:absolute;inset:auto 96% 0 auto;width:52%;height:auto;z-index:0;aspect-ratio:1;opacity:0;transform:translateX(-20px) scale(.8);transition:opacity .4s .3s,transform .5s .3s cubic-bezier(.3,1.6,.5,1)}
+.hkid.on{opacity:1;transform:none}
+@media (orientation:portrait){.hatch-stage > .hkid{inset:auto auto -4% -6%;width:34%;z-index:3}}
+#mascot svg{overflow:visible}
+
 /* ===== zoo ===== */
 .zooHead{max-width:1100px;margin:0 auto 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .zooHead h2{font-weight:400;font-size:30px;flex:1}
@@ -539,10 +573,10 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 20px 16px
 .recbox .big{width:min(34vh,260px);height:min(34vh,260px)}
 .recbox h3{font-weight:400;font-size:30px}
 .recbox p{font-size:16px;color:var(--ink2);text-align:center;font-family:system-ui,-apple-system,sans-serif}
-.recbox .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.recbox .rb{padding:12px 18px;border-radius:999px;font-size:19px;background:#F1EEF8;color:var(--ink)}
-.recbox .rb.red{background:#FF5A5F;color:#fff}
-.recbox .rb.go{background:var(--accent);color:#fff}
+.recbox .row,.kidbox .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.recbox .rb,.kidbox .rb{padding:12px 18px;border-radius:999px;font-size:19px;background:#F1EEF8;color:var(--ink);display:inline-flex;align-items:center;cursor:pointer;animation:none}
+.recbox .rb.red,.kidbox .rb.red{background:#FF5A5F;color:#fff}
+.recbox .rb.go,.kidbox .rb.go{background:var(--accent);color:#fff}
 .recbox .rb.on{animation:pulse 1s infinite}
 .hrec{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap;justify-content:center}
 .hrecbtn{background:#FF5A5F;color:#fff;font-size:24px;padding:16px 30px;border-radius:999px;box-shadow:0 6px 0 #C9393E;animation:pulse 1.6s infinite}
@@ -767,7 +801,7 @@ nav button.parent.holding .ring{opacity:1;animation:ring 1.2s linear forwards}
 </div>
 
 <div class="overlay" id="hatch">
-  <div class="hatch-stage"><div class="egg" id="hegg"></div><div class="baby" id="hbaby"></div></div>
+  <div class="hatch-stage"><div class="egg" id="hegg"></div><div class="baby" id="hbaby"></div><div class="hkid" id="hkid"></div></div>
   <div class="big-msg" id="hmsg">알이 흔들흔들…</div>
   <div class="small-msg" id="hsub"></div>
 </div>
@@ -960,7 +994,7 @@ function confetti(el, n=26){
 /* ===== app state ===== */
 const app = {tab:'hangul', mode:{hangul:'quiz',english:'quiz',color:'quiz'}, idx:{hangul:0,english:0}, q:null, locked:false, last:{}, charT:'robot', freeHex:'#C9D1DC', started:false, resting:false};
 
-function setMascot(kind){ $('#mascot').innerHTML = kind==='robot' ? SVG.robot : SVG.dino; }
+function setMascot(kind){ $('#mascot').innerHTML = kind==='robot' ? SVG.robot : (typeof KID!=='undefined' && KID.ready ? kidSvg() : SVG.dino); }
 function setBubble(html){ $('#btxt').innerHTML=html; }
 function eggEvery(){ const n=+S.settings.eggEvery; return n>=3&&n<=20 ? n : 10; }
 function eggDue(){ return S.stars>0 && S.stars%eggEvery()===0 && app.lastHatch!==S.stars; }
@@ -1239,7 +1273,7 @@ function gRace(){
   const STEPS=5, stepSec={2:8,3:6,4:4.8}[S.settings.choices]||6;
   let dino=0, robo=0, running=false, over=false, timer=null, q=null, last=null;
   $('#main').innerHTML=gameBar('달리기 시합')+`<div class="track" id="track">
-    <div class="lane"><span class="nm">강아지</span><div class="fin">${SVG.flag}</div><div class="runner" id="rd">${SVG.dino}</div></div>
+    <div class="lane"><span class="nm">${KID.ready?kidName():'강아지'}</span><div class="fin">${SVG.flag}</div><div class="runner" id="rd">${KID.ready?kidSvg():SVG.dino}</div></div>
     <div class="lane r"><span class="nm">고양이</span><div class="fin">${SVG.flag}</div><div class="runner" id="rr">${SVG.robot}</div></div>
     <div class="count" id="cnt"></div></div>
     <div class="racechoices" id="rc"></div><div id="after"></div>`;
@@ -1269,14 +1303,14 @@ function gRace(){
       S.stars++; S.streak++; S.best=Math.max(S.best,S.streak); const d=today(); S.daily[d]=(S.daily[d]||0)+1; save(); updateScore(true);
       SFX.fanfare(); confetti($('#track'),44); jumpMascot();
       $('#track').insertAdjacentHTML('beforeend',`<div class="trophybox"><div>${SVG.trophy}</div></div>`);
-      setBubble('강아지가 이겼어! <b>우승!</b>'); speak(['race_win']);
+      if(KID.ready){ setBubble(`${kidName()}${batchim(kidName())?'이':'가'} 이겼어! <b>우승!</b>`); speak(['kv_good']); } else { setBubble('강아지가 이겼어! <b>우승!</b>'); speak(['race_win']); }
     } else { SFX.wrong(); setBubble('아깝다! <b>다시 해볼까?</b>'); speak(['race_lose']); }
     $('#rc').innerHTML=''; $('#after').innerHTML='<button class="bigbtn" id="again">다시 달리기!</button>';
     $('#again').onclick=()=>{ SFX.tap(); if(win && eggDue()){ app.lastHatch=S.stars; hatch(gRace); } else gRace(); };
   }
   // countdown
   setBubble('강아지와 고양이의 <b>달리기 시합!</b>');
-  speak(['race_intro']);
+  if(!KID.ready) speak(['race_intro']);
   const cnt=$('#cnt'); let n=3;
   const tick=()=>{ if(app.game!=='race') return;
     if(n>0){ cnt.textContent=n; cnt.classList.remove('cgo'); void cnt.offsetWidth; cnt.classList.add('cgo'); tone(520,0,.15,'square',.08); n--; cd=setTimeout(tick,800); }
@@ -1675,12 +1709,12 @@ if(!S.zoo.pos) S.zoo.pos={};
 function zooSpot(id){ const water=ANI[id].hab==='water'||(ANI[id].kind||'').includes('sea'); return water ? {x:.08+Math.random()*.25, y:.66+Math.random()*.22} : {x:.05+Math.random()*.9, y:.5+Math.random()*.4}; }
 function renderZoo(){
   setMascot('dino');
-  const own=ANI_IDS.filter(k=>S.zoo.owned[k]);
-  $('#main').innerHTML=`<div class="zooHead"><h2>꼬마 동물원</h2><span class="cnt">${own.length} / ${ANI_IDS.length}</span><button class="zbtn" id="chorus">다 같이 노래</button></div>
+  const own=[...(KID.ready&&ANI._kid?['_kid']:[]), ...ANI_IDS.filter(k=>S.zoo.owned[k])];
+  $('#main').innerHTML=`<div class="zooHead"><h2>꼬마 동물원</h2><span class="cnt">${own.filter(k=>k!=='_kid').length} / ${ANI_IDS.length}</span><button class="zbtn" id="chorus">다 같이 노래</button></div>
     <div class="zscene" id="zs"><div class="zworld" id="zw">${ZOO_BG?`<img class="zbg" src="${ZOO_BG}" alt="">`:`<div class="zbg ph"><div class="zhills">${SVG.scene}</div><div class="zpond"></div>${[8,30,62,84].map(x=>`<div class="ztree" style="left:${x}%">${SVG.tree}</div>`).join('')}</div>`}
       ${own.map(k=>`<div class="zani" data-id="${k}"><div class="ztag"><span>${ANI[k].ko}</span><button class="zmic" aria-label="소리 녹음"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#FF5A5F"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#5A3A22" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>${aniHtml(k,'rest')}</div>`).join('')}
     </div></div>`;
-  setBubble(own.length<ANI_IDS.length?'동물을 누르면 소리를 내요! 끌어서 옮길 수도 있어요':'모든 친구가 모였어요!');
+  setBubble(own.filter(k=>k!=='_kid').length<ANI_IDS.length?'동물을 누르면 소리를 내요! 끌어서 옮길 수도 있어요':'모든 친구가 모였어요!');
   speakSet(()=>speak(['zoo_hi']));
   bindZoo();
 }
@@ -1796,13 +1830,13 @@ function openRec(id, onDone){
 function pickHatch(){ const left=ANI_IDS.filter(k=>!S.zoo.owned[k]); return rnd(left.length?left:ANI_IDS); }
 function hatch(after){
   const ov=$('#hatch'), egg=$('#hegg'), baby=$('#hbaby'), id=pickHatch(), isNew=!S.zoo.owned[id];
-  const oldr=$('#hrec'); if(oldr) oldr.remove();
+  const oldr=$('#hrec'); if(oldr) oldr.remove(); { const hk=$('#hkid'); if(hk){ hk.innerHTML=''; hk.classList.remove('on'); } }
   egg.className='egg'; egg.innerHTML=SVG.egg; baby.className='baby'; baby.innerHTML=aniHtml(id,'rest');
   $('#hmsg').textContent='알이 흔들흔들…'; $('#hsub').textContent='';
   ov.classList.add('show'); ov.onclick=null;
   [300,700,1100,1400].forEach(t=>setTimeout(()=>SFX.crack(),t));
   setTimeout(()=>{
-    egg.classList.add('burst'); baby.classList.add('out'); SFX.fanfare();
+    egg.classList.add('burst'); baby.classList.add('out'); { const hk=$('#hkid'); if(KID.ready){ hk.innerHTML=aniHtml('_kid','talk'); hk.classList.add('on'); } else { hk.innerHTML=''; hk.classList.remove('on'); } } SFX.fanfare();
     confetti(baby,40); S.zoo.owned[id]=(S.zoo.owned[id]||0)+1; S.hatched++; save();
     const a=baby.querySelector('.ani');
     $('#hmsg').textContent=`${ANI[id].ko}${batchim(ANI[id].ko)?'이':'가'} 태어났어!`;
@@ -2240,6 +2274,118 @@ function gHide(){
   });
 }
 
+/* ===== v9: 내 캐릭터 — 아이 얼굴 사진 + 동물 친구들과 같은 그림체 몸 =====
+   사진은 이 iPad 안(IndexedDB)에만 저장하고 어디에도 보내지 않는다. */
+const KID={url:null, ready:false};
+const KID_COLORS=['#7CC4E8','#FF9DB8','#9AD97A','#FFC85C','#B79CF0','#FF8A5C'];
+const KID_EARS={bear:'곰',rabbit:'토끼',cat:'고양이',dog:'강아지',none:'없음'};
+function kidOpt(){ return Object.assign({on:false,name:'',outfit:'hoodie',color:KID_COLORS[0],ears:'bear'}, S.kid||{}); }
+function kidName(){ return (kidOpt().name||'').trim() || '나'; }
+function kidSvg(o=kidOpt(), face=KID.url){
+  const c=o.color, d=shade(c,-0.22), sk='#FFE0C2', pa='#5B6B8C', s=`stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"`;
+  const hood=o.outfit==='hoodie';
+  const ears=!hood?'':({
+    bear:`<circle cx="40" cy="24" r="11" fill="${c}" ${s}/><circle cx="40" cy="24" r="5" fill="${d}"/><circle cx="102" cy="24" r="11" fill="${c}" ${s}/><circle cx="102" cy="24" r="5" fill="${d}"/>`,
+    rabbit:`<ellipse cx="54" cy="10" rx="8" ry="20" transform="rotate(-12 54 10)" fill="${c}" ${s}/><ellipse cx="54" cy="12" rx="3.5" ry="13" transform="rotate(-12 54 12)" fill="#FFB3CC"/><ellipse cx="88" cy="10" rx="8" ry="20" transform="rotate(12 88 10)" fill="${c}" ${s}/><ellipse cx="88" cy="12" rx="3.5" ry="13" transform="rotate(12 88 12)" fill="#FFB3CC"/>`,
+    cat:`<path d="M34 38 38 8l24 16z" fill="${c}" ${s}/><path d="M40 30l2-12 9 7z" fill="${d}"/><path d="M108 38 104 8 80 24z" fill="${c}" ${s}/><path d="M102 30l-2-12-9 7z" fill="${d}"/>`,
+    dog:`<ellipse cx="30" cy="60" rx="10" ry="21" transform="rotate(14 30 60)" fill="${d}" ${s}/><ellipse cx="112" cy="60" rx="10" ry="21" transform="rotate(-14 112 60)" fill="${d}" ${s}/>`,
+    none:''})[o.ears]||'';
+  const faceEl = face
+    ? `<clipPath id="kidclip"><circle cx="71" cy="56" r="33"/></clipPath><circle cx="71" cy="56" r="33" fill="${sk}"/><image href="${face}" x="38" y="23" width="66" height="66" clip-path="url(#kidclip)" preserveAspectRatio="xMidYMid slice"/>`
+    : `<circle cx="71" cy="56" r="33" fill="${sk}"/><circle cx="60" cy="58" r="3.5" fill="${OL}"/><circle cx="82" cy="58" r="3.5" fill="${OL}"/><path d="M64 68q7 6 14 0" fill="none" stroke="${OL}" stroke-width="2.6" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 142 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse class="w-shadow" cx="71" cy="136" rx="26" ry="4.5" fill="#E8DDCC"/>
+    <g class="w-legL"><rect x="56" y="108" width="13" height="22" rx="5" fill="${pa}" ${s}/><ellipse cx="61" cy="131" rx="9" ry="5" fill="#fff" ${s}/></g>
+    <g class="w-legR"><rect x="73" y="108" width="13" height="22" rx="5" fill="${pa}" ${s}/><ellipse cx="81" cy="131" rx="9" ry="5" fill="#fff" ${s}/></g>
+    <g class="w-armL"><rect x="35" y="88" width="13" height="26" rx="6.5" transform="rotate(20 41 90)" fill="${c}" ${s}/><circle cx="34" cy="113" r="6" fill="${sk}" ${s}/></g>
+    <g class="w-armR"><rect x="94" y="88" width="13" height="26" rx="6.5" transform="rotate(-20 101 90)" fill="${c}" ${s}/><circle cx="108" cy="113" r="6" fill="${sk}" ${s}/></g>
+    <g class="w-body">
+      <path d="M44 120Q44 86 71 86T98 120z" fill="${c}" ${s}/>
+      ${hood?`<path d="M58 104h26v10H58z" rx="3" fill="${d}" ${s}/><path d="M66 90v8M76 90v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`:`<path d="M60 88q11 8 22 0" fill="${sk}" ${s}/>`}
+      ${ears}
+      ${hood?`<circle cx="71" cy="56" r="41" fill="${c}" ${s}/>`:''}
+      ${faceEl}
+      <circle cx="71" cy="56" r="33" fill="none" stroke="${hood?d:OL}" stroke-width="${hood?5:3}"/>
+      ${hood?`<circle cx="71" cy="56" r="35.5" fill="none" stroke="${OL}" stroke-width="2"/>`:''}
+    </g></svg>`;
+}
+// 동물원·놀이에서 동물처럼 쓸 수 있게 ANI에 등록 (ANI_IDS에는 넣지 않아 알·문제에는 안 나옴)
+function kidRegister(){
+  if(!KID.ready){ delete ANI._kid; return; }
+  const svg=kidSvg();
+  ANI._kid={ko:kidName(), en:'me', hab:'grass', cry:'안녕!', kind:'land kid', svg, walk:svg};
+}
+async function loadKid(){
+  try{ const db=await idb(); const blob=await new Promise(r=>{ const q=db.transaction('clips').objectStore('clips').get('kidface'); q.onsuccess=()=>r(q.result); q.onerror=()=>r(null); });
+    if(blob && kidOpt().on){ KID.url=URL.createObjectURL(blob); KID.ready=true; kidRegister(); refreshKidSpots(); }
+  }catch(e){}
+}
+async function saveKidFace(blob){
+  try{ const db=await idb(); await new Promise(r=>{ const tx=db.transaction('clips','readwrite'); tx.objectStore('clips').put(blob,'kidface'); tx.oncomplete=r; tx.onerror=r; }); }catch(e){}
+  if(KID.url) URL.revokeObjectURL(KID.url); KID.url=URL.createObjectURL(blob); KID.ready=true;
+}
+async function deleteKid(){
+  try{ const db=await idb(); await new Promise(r=>{ const tx=db.transaction('clips','readwrite'); tx.objectStore('clips').delete('kidface'); tx.oncomplete=r; tx.onerror=r; }); }catch(e){}
+  if(KID.url) URL.revokeObjectURL(KID.url); KID.url=null; KID.ready=false; S.kid=Object.assign(kidOpt(),{on:false}); delete S.zoo.pos._kid; save(); kidRegister(); refreshKidSpots();
+}
+function refreshKidSpots(){ if(!app.started) return; if(app.tab==='zoo' && !app.game) renderZoo(); else setMascot('dino'); }
+
+/* --- 캐릭터 만들기 창 --- */
+function openKidMaker(){
+  const o=kidOpt(); let img=null, sc=1, ox=0, oy=0, base=1; const F=260;
+  let ov=$('#kidov'); if(!ov){ ov=document.createElement('div'); ov.id='kidov'; ov.className='overlay'; ov.style.zIndex=85; document.body.appendChild(ov); }
+  ov.innerHTML=`<div class="kidbox"><h3>내 캐릭터 만들기</h3>
+    <div class="kidcols">
+      <div class="kidleft">
+        <div class="kidframe" id="kf"><img id="kimg" alt="" draggable="false"><div class="kidhint" id="khint">사진을 찍어 주세요</div><div class="kidring"></div></div>
+        <div class="kidzoom"><span>작게</span><input type="range" id="kzoom" min="1" max="3" step="0.02" value="1"><span>크게</span></div>
+        <div class="row"><label class="rb red">📷 사진 찍기<input type="file" id="kcam" accept="image/*" capture="user" hidden></label><label class="rb">앨범에서 고르기<input type="file" id="kalb" accept="image/*" hidden></label></div>
+        <p class="kidnote">얼굴이 동그라미 안에 오도록 끌어서 맞춰요. 사진은 이 iPad에만 저장돼요.</p>
+      </div>
+      <div class="kidright">
+        <div class="kidprev" id="kprev">${kidSvg(o,KID.url)}</div>
+        <label class="kidname">이름 <input id="kname" maxlength="6" placeholder="예: 민준" value="${(o.name||'').replace(/"/g,'&quot;')}"></label>
+        <div class="kidopt"><b>옷</b><button data-of="hoodie">후드티</button><button data-of="tee">티셔츠</button></div>
+        <div class="kidopt"><b>색깔</b>${KID_COLORS.map(c=>`<button class="sw" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+        <div class="kidopt" id="kears"><b>귀</b>${Object.entries(KID_EARS).map(([k,v])=>`<button data-e="${k}">${v}</button>`).join('')}</div>
+      </div>
+    </div>
+    <div class="row"><button class="rb go" id="ksave">저장하기</button>${KID.ready?'<button class="rb" id="kdel">캐릭터 지우기</button>':''}<button class="rb" id="kclose">닫기</button></div>
+  </div>`;
+  ov.classList.add('show');
+  const fr=$('#kf'), im=$('#kimg');
+  const crop=(size)=>{ if(!img) return null; const cv=document.createElement('canvas'); cv.width=cv.height=size; const g=cv.getContext('2d');
+    const k=size/F, w=img.naturalWidth*base*sc*k, h=img.naturalHeight*base*sc*k;
+    g.fillStyle='#FFE0C2'; g.fillRect(0,0,size,size); g.drawImage(img, size/2-w/2+ox*k, size/2-h/2+oy*k, w, h); return cv; };
+  const draw=()=>{ if(img){ const w=img.naturalWidth*base*sc, h=img.naturalHeight*base*sc;
+      im.style.width=w+'px'; im.style.height=h+'px'; im.style.left=(F/2-w/2+ox)+'px'; im.style.top=(F/2-h/2+oy)+'px'; }
+    const prevFace = img ? crop(160).toDataURL('image/jpeg',.8) : KID.url;
+    $('#kprev').innerHTML=kidSvg(o,prevFace);
+    ov.querySelectorAll('[data-of]').forEach(b=>b.classList.toggle('on',b.dataset.of===o.outfit));
+    ov.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===o.color));
+    ov.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e===o.ears));
+    $('#kears').style.display=o.outfit==='hoodie'?'':'none';
+    $('#khint').style.display=img||KID.url?'none':''; };
+  const load=f=>{ if(!f) return; const r=new FileReader(); r.onload=()=>{ const i=new Image(); i.onload=()=>{ img=i; base=F/Math.min(i.naturalWidth,i.naturalHeight); sc=1; ox=oy=0; $('#kzoom').value=1; im.src=i.src; draw(); }; i.src=r.result; }; r.readAsDataURL(f); };
+  $('#kcam').onchange=e=>load(e.target.files[0]); $('#kalb').onchange=e=>load(e.target.files[0]);
+  $('#kzoom').oninput=e=>{ sc=+e.target.value; draw(); };
+  fr.onpointerdown=e=>{ if(!img) return; e.preventDefault(); fr.setPointerCapture(e.pointerId); const sx=e.clientX-ox, sy=e.clientY-oy;
+    fr.onpointermove=ev=>{ ox=ev.clientX-sx; oy=ev.clientY-sy; draw(); }; fr.onpointerup=fr.onpointercancel=()=>{ fr.onpointermove=null; }; };
+  ov.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{ o.outfit=b.dataset.of; SFX.tap(); draw(); });
+  ov.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ o.color=b.dataset.c; SFX.tap(); draw(); });
+  ov.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{ o.ears=b.dataset.e; SFX.tap(); draw(); });
+  const close=()=>{ ov.classList.remove('show'); if(app.tab==='parent') renderParent(); };
+  $('#kclose').onclick=close;
+  if($('#kdel')) $('#kdel').onclick=async()=>{ await deleteKid(); toast('캐릭터를 지웠어요'); close(); };
+  $('#ksave').onclick=async()=>{
+    if(!img && !KID.url){ toast('먼저 사진을 찍어 주세요'); return; }
+    o.name=$('#kname').value.trim().slice(0,6); o.on=true;
+    if(img){ const cv=crop(360); const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86)); await saveKidFace(blob); }
+    S.kid=o; save(); kidRegister(); SFX.fanfare(); toast(`${kidName()} 캐릭터 완성!`); close(); refreshKidSpots();
+  };
+  draw();
+}
+
 /* ===== rewards / stats ===== */
 function reward(kind){
   S.games[kind].c++; S.stars++; S.streak++; S.best=Math.max(S.best,S.streak);
@@ -2338,6 +2484,9 @@ function renderSettings(){
       <input type="range" id="limit" min="0" max="60" step="5" value="${st.limit}"><div class="ticks"><span>제한 없음</span><span>30분</span><span>60분</span></div>
       <div class="row"><span class="sim" id="slim"></span><button class="btn ghost" id="addt">오늘 10분 더</button></div></div>
   </div>
+  <div class="panel kidpanel"><div class="kpv">${KID.ready?kidSvg():kidSvg(kidOpt(),null)}</div>
+    <div style="flex:1"><h3>내 캐릭터 ${KID.ready?`· ${kidName()}`:''}</h3><div class="hint" style="margin:0">아이 얼굴 사진으로 캐릭터를 만들어요. 위쪽 캐릭터, 동물원, 달리기 시합, 알 깨는 화면에 나와요. 사진은 이 iPad에만 저장돼요.</div></div>
+    <button class="btn" id="kidmk">${KID.ready?'바꾸기':'만들기'}</button></div>
   <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <div><h3>홈 화면에 추가하면 앱처럼 쓸 수 있어요</h3><div class="hint" style="margin:0">Safari 공유 버튼 → ‘홈 화면에 추가’. 처음엔 화면을 한 번 눌러야 소리가 나요. 여기서 넣은 음성 파일은 이 iPad에만 저장돼요.</div></div>
     <button class="btn danger" id="reset">기록 초기화</button></div>`;
@@ -2363,6 +2512,7 @@ function renderSettings(){
   $('#vol').oninput=e=>{ st.vol=+e.target.value; save(); if(MASTER) MASTER.gain.value=st.vol; upd(); };
   $('#limit').oninput=e=>{ st.limit=+e.target.value; save(); upd(); };
   $('#tvol').onclick=()=>SFX.roar();
+  $('#kidmk').onclick=()=>{ SFX.tap(); openKidMaker(); };
   $('#addt').onclick=()=>{ S.extra[d]=(S.extra[d]||0)+10; save(); upd(); toast('오늘 10분 더 놀 수 있어요'); };
   let armed=false;
   $('#reset').onclick=e=>{ if(!armed){ armed=true; e.target.textContent='한 번 더 누르면 초기화'; setTimeout(()=>{armed=false; const b=$('#reset'); if(b) b.textContent='기록 초기화';},3000); return; }
@@ -2398,7 +2548,7 @@ function renderVoicePanel(){
 /* ===== boot ===== */
 document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=SVG[el.dataset.ic]);
 $('#staric').innerHTML=SVG.star; document.querySelectorAll('.bg .cl').forEach(c=>c.innerHTML=SVG.cloud); $('#bghills').innerHTML=SVG.scene; document.body.dataset.tab='play'; $('#sd').innerHTML=SVG.dino; $('#sr').innerHTML=SVG.robot; $('#sleepy').innerHTML=SVG.a_bear;
-updateScore(); loadClips(); loadZooRecs();
+updateScore(); loadClips(); loadZooRecs(); loadKid();
 document.querySelectorAll('nav button').forEach(b=>{
   if(b.dataset.tab==='parent'){ holdBtn(b,1200,()=>{ SFX.tap(); go('parent'); }); b.addEventListener('click',()=>{ if(app.tab==='parent') go('parent'); }); }
   else b.onclick=()=>{ SFX.tap(); go(b.dataset.tab); };
